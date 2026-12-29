@@ -19,6 +19,7 @@ import SubHeader from './SubHeader';
 import SubHero from './SubHero';
 import SubLinksTab from './SubLinksTab';
 import { buildSubApps, daysUntil, detectPlatform, resolveSubStatus } from './subPageModel';
+import { sanitizeSupportUrl } from './supportUrl';
 import './SubPage.css';
 
 const subData = window.__SUB_PAGE_DATA__ || {};
@@ -27,12 +28,14 @@ const sId = subData.sId || '';
 const subUrl = subData.subUrl || '';
 const subJsonUrl = subData.subJsonUrl || '';
 const subClashUrl = subData.subClashUrl || '';
+const subFormat = subData.subFormat || 'raw';
 const subTitle = subData.subTitle || '';
-const subSupportUrl = subData.subSupportUrl || '';
+const subSupportUrl = sanitizeSupportUrl(subData.subSupportUrl || '');
 const updateHours = Number(subData.subUpdates || 0);
 const announce = subData.announce || '';
 const links: string[] = Array.isArray(subData.links) ? subData.links : [];
 const linkEmails: string[] = Array.isArray(subData.emails) ? subData.emails : [];
+const linkRemarks: string[] = Array.isArray(subData.linkRemarks) ? subData.linkRemarks : [];
 const totalByte = Number(subData.totalByte || 0);
 const usedByte =
   Number(subData.usedByte || 0) ||
@@ -92,13 +95,14 @@ export default function SubPage() {
     if (subUrl || subJsonUrl || subClashUrl) {
       items.push({
         key: 'subscription',
-        icon: <LinkOutlined />,
+        icon: <LinkOutlined aria-hidden />,
         label: t('subscription.tabLinks'),
         children: (
           <SubLinksTab
             subUrl={subUrl}
             subJsonUrl={subJsonUrl}
             subClashUrl={subClashUrl}
+            format={subFormat}
             onCopy={copy}
           />
         ),
@@ -107,7 +111,7 @@ export default function SubPage() {
     if (subUrl) {
       items.push({
         key: 'apps',
-        icon: <AppstoreOutlined />,
+        icon: <AppstoreOutlined aria-hidden />,
         label: t('subscription.tabApps'),
         children: <SubAppsTab apps={apps} initialPlatform={initialPlatform} onOpen={open} />,
       });
@@ -115,14 +119,14 @@ export default function SubPage() {
     if (links.length > 0) {
       items.push({
         key: 'configs',
-        icon: <UnorderedListOutlined />,
+        icon: <UnorderedListOutlined aria-hidden />,
         label: (
           <>
             {t('subscription.tabConfigs')}
             <span className="sub-tab-count">{links.length}</span>
           </>
         ),
-        children: <SubConfigsTab links={links} onCopy={copy} />,
+        children: <SubConfigsTab links={links} linkRemarks={linkRemarks} onCopy={copy} />,
       });
     }
     return items;
@@ -153,13 +157,13 @@ export default function SubPage() {
               <footer className="sub-footer">
                 {updateHours > 0 && (
                   <span>
-                    <ClockCircleOutlined />
+                    <ClockCircleOutlined aria-hidden />
                     {t('subscription.updateInterval', { hours: updateHours })}
                   </span>
                 )}
                 {subSupportUrl && (
                   <a href={subSupportUrl} target="_blank" rel="noopener noreferrer">
-                    <CustomerServiceOutlined />
+                    <CustomerServiceOutlined aria-hidden />
                     {t('subscription.support')}
                   </a>
                 )}

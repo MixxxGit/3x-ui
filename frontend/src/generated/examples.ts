@@ -2,6 +2,8 @@
 export const EXAMPLES: Record<string, unknown> = {
   "AllSetting": {
     "checkUniqueSubId": false,
+    "clientTrafficAlertMB": 0,
+    "clientTrafficAlertMinutes": 0,
     "datepicker": "",
     "discordAdminIds": "",
     "discordBotBackup": false,
@@ -16,8 +18,10 @@ export const EXAMPLES: Record<string, unknown> = {
     "expireDiff": 0,
     "externalSubUserAgent": "",
     "externalTrafficInformEnable": false,
+    "externalTrafficInformInterval": 5,
     "externalTrafficInformURI": "",
     "happLinkEnable": false,
+    "inboundListOrder": "id",
     "ipLimitAllowlist": "",
     "ldapAutoCreate": false,
     "ldapAutoDelete": false,
@@ -40,11 +44,23 @@ export const EXAMPLES: Record<string, unknown> = {
     "ldapUserAttr": "",
     "ldapUserFilter": "",
     "ldapVlessField": "",
+    "mcpEnable": false,
+    "networkTrafficInterface": "eth0",
+    "networkTrafficMode": "legacy",
+    "nodeDownThreshold": 1,
+    "nodeTrafficFetchTimeout": 4,
     "outboundDownThreshold": 1,
     "pageSize": 0,
     "panelOutbound": "",
+    "postgresAutoMaintenanceEnabled": null,
+    "postgresAutoMaintenanceTime": null,
+    "publicIpRefreshMinutes": 0,
+    "publicIpv4Override": "",
+    "publicIpv6Detect": false,
+    "publicIpv6Override": "",
     "realityScanCandidates": "",
     "remarkTemplate": "",
+    "restartXrayOnClientDepleted": null,
     "restartXrayOnClientDisable": false,
     "sessionMaxAge": 1,
     "smtpCpu": 0,
@@ -66,6 +82,7 @@ export const EXAMPLES: Record<string, unknown> = {
     "subClashEnable": false,
     "subClashEnableRouting": false,
     "subClashPath": "",
+    "subClashRemoteDNS": false,
     "subClashRules": "",
     "subClashURI": "",
     "subClashUserAgentRegex": "",
@@ -99,6 +116,9 @@ export const EXAMPLES: Record<string, unknown> = {
     "subHappTunMode": "",
     "subHappTunType": "",
     "subHideSettings": false,
+    "subHostSortMode": "inbound-first",
+    "subHwidManualImportOnPage": false,
+    "subHwidRejectWithConfig": false,
     "subIncyAnnounceUrl": "",
     "subIncyAppAutoDetect": false,
     "subIncyBannerBgColor": "",
@@ -133,6 +153,7 @@ export const EXAMPLES: Record<string, unknown> = {
     "subJsonAlwaysArray": false,
     "subJsonAutoDetect": false,
     "subJsonDns": "",
+    "subJsonDomainStrategy": "",
     "subJsonEnable": false,
     "subJsonFinalMask": "",
     "subJsonMux": "",
@@ -143,11 +164,17 @@ export const EXAMPLES: Record<string, unknown> = {
     "subJsonURI": "",
     "subJsonUserAgentRegex": "",
     "subKeyFile": "",
+    "subLeakAlertEnable": null,
+    "subLeakAlertMaxIPs": 2,
+    "subLeakAlertWindowHours": 1,
     "subListen": "",
+    "subPageEnable": null,
     "subPath": "",
     "subPort": 1,
     "subProfileMode": "",
     "subProfileUrl": "",
+    "subRateLimit": 1,
+    "subRateLimitEnable": false,
     "subRoutingRules": "",
     "subShowIdentityOnAllLinks": false,
     "subSupportUrl": "",
@@ -178,10 +205,22 @@ export const EXAMPLES: Record<string, unknown> = {
     "webDomain": "",
     "webKeyFile": "",
     "webListen": "",
-    "webPort": 1
+    "webPort": 1,
+    "wechatCpu": 0,
+    "wechatEnable": false,
+    "wechatEnabledEvents": "",
+    "wechatLang": "",
+    "wechatMemory": 0,
+    "wechatMode": "",
+    "wechatReportEnable": false,
+    "wechatRunTime": "",
+    "wechatToken": "",
+    "wechatWebhookURL": ""
   },
   "AllSettingView": {
     "checkUniqueSubId": false,
+    "clientTrafficAlertMB": 0,
+    "clientTrafficAlertMinutes": 0,
     "datepicker": "",
     "discordAdminIds": "",
     "discordBotBackup": false,
@@ -196,6 +235,7 @@ export const EXAMPLES: Record<string, unknown> = {
     "expireDiff": 0,
     "externalSubUserAgent": "",
     "externalTrafficInformEnable": false,
+    "externalTrafficInformInterval": 5,
     "externalTrafficInformURI": "",
     "happLinkEnable": false,
     "hasApiToken": false,
@@ -206,6 +246,9 @@ export const EXAMPLES: Record<string, unknown> = {
     "hasTgBotToken": false,
     "hasTwoFactorToken": false,
     "hasWarpSecret": false,
+    "hasWechatToken": false,
+    "hasWechatWebhookURL": false,
+    "inboundListOrder": "id",
     "ipLimitAllowlist": "",
     "ldapAutoCreate": false,
     "ldapAutoDelete": false,
@@ -228,11 +271,24 @@ export const EXAMPLES: Record<string, unknown> = {
     "ldapUserAttr": "",
     "ldapUserFilter": "",
     "ldapVlessField": "",
+    "mcpEnable": false,
+    "networkTrafficInterface": "eth0",
+    "networkTrafficMode": "legacy",
+    "nodeDownThreshold": 1,
+    "nodeTrafficFetchTimeout": 4,
     "outboundDownThreshold": 1,
     "pageSize": 0,
     "panelOutbound": "",
+    "postgresAutoMaintenanceEnabled": null,
+    "postgresAutoMaintenanceStatus": "disabled",
+    "postgresAutoMaintenanceTime": null,
+    "publicIpRefreshMinutes": 0,
+    "publicIpv4Override": "",
+    "publicIpv6Detect": false,
+    "publicIpv6Override": "",
     "realityScanCandidates": "",
     "remarkTemplate": "",
+    "restartXrayOnClientDepleted": null,
     "restartXrayOnClientDisable": false,
     "sessionMaxAge": 1,
     "smtpCpu": 0,
@@ -254,6 +310,7 @@ export const EXAMPLES: Record<string, unknown> = {
     "subClashEnable": false,
     "subClashEnableRouting": false,
     "subClashPath": "",
+    "subClashRemoteDNS": false,
     "subClashRules": "",
     "subClashURI": "",
     "subClashUserAgentRegex": "",
@@ -287,6 +344,9 @@ export const EXAMPLES: Record<string, unknown> = {
     "subHappTunMode": "",
     "subHappTunType": "",
     "subHideSettings": false,
+    "subHostSortMode": "inbound-first",
+    "subHwidManualImportOnPage": false,
+    "subHwidRejectWithConfig": false,
     "subIncyAnnounceUrl": "",
     "subIncyAppAutoDetect": false,
     "subIncyBannerBgColor": "",
@@ -321,6 +381,7 @@ export const EXAMPLES: Record<string, unknown> = {
     "subJsonAlwaysArray": false,
     "subJsonAutoDetect": false,
     "subJsonDns": "",
+    "subJsonDomainStrategy": "",
     "subJsonEnable": false,
     "subJsonFinalMask": "",
     "subJsonMux": "",
@@ -331,11 +392,17 @@ export const EXAMPLES: Record<string, unknown> = {
     "subJsonURI": "",
     "subJsonUserAgentRegex": "",
     "subKeyFile": "",
+    "subLeakAlertEnable": null,
+    "subLeakAlertMaxIPs": 2,
+    "subLeakAlertWindowHours": 1,
     "subListen": "",
+    "subPageEnable": null,
     "subPath": "",
     "subPort": 1,
     "subProfileMode": "",
     "subProfileUrl": "",
+    "subRateLimit": 1,
+    "subRateLimitEnable": false,
     "subRoutingRules": "",
     "subShowIdentityOnAllLinks": false,
     "subSupportUrl": "",
@@ -366,7 +433,17 @@ export const EXAMPLES: Record<string, unknown> = {
     "webDomain": "",
     "webKeyFile": "",
     "webListen": "",
-    "webPort": 1
+    "webPort": 1,
+    "wechatCpu": 0,
+    "wechatEnable": false,
+    "wechatEnabledEvents": "",
+    "wechatLang": "",
+    "wechatMemory": 0,
+    "wechatMode": "",
+    "wechatReportEnable": false,
+    "wechatRunTime": "",
+    "wechatToken": "",
+    "wechatWebhookURL": ""
   },
   "AmneziaWGLogs": {
     "events": [
@@ -406,6 +483,187 @@ export const EXAMPLES: Record<string, unknown> = {
     "scope": "admin",
     "token": "new-token-string"
   },
+  "AttachCandidate": {
+    "alreadyAttached": false,
+    "comment": "Example client",
+    "email": "alice@example.test",
+    "enable": true,
+    "group": "staff",
+    "id": 1,
+    "inScope": true
+  },
+  "AttachCandidatePage": {
+    "eligible": 118,
+    "groups": [
+      "staff"
+    ],
+    "items": [
+      {
+        "alreadyAttached": false,
+        "comment": "Example client",
+        "email": "alice@example.test",
+        "enable": true,
+        "group": "staff",
+        "id": 1,
+        "inScope": true
+      }
+    ],
+    "maxId": 0,
+    "scopeToken": "",
+    "total": 120
+  },
+  "AttachJobStatus": {
+    "ended": "2025-01-01T00:00:00Z",
+    "error": "",
+    "result": null,
+    "running": false
+  },
+  "AttachSelectionResult": {
+    "attached": 9997,
+    "errors": 0,
+    "skipped": 0
+  },
+  "Blocker": {
+    "code": "tools",
+    "detail": "awg"
+  },
+  "BulkAdjustReport": {
+    "email": "carol",
+    "reason": "client not found"
+  },
+  "BulkAdjustResult": {
+    "adjusted": 2,
+    "deleteOutcome": "",
+    "deletePendingReason": "",
+    "externalLinks": null,
+    "nodePending": true,
+    "nodeResults": [
+      {
+        "nodeId": 7,
+        "reason": "timeout",
+        "status": "pending"
+      }
+    ],
+    "skipped": [],
+    "skippedCount": 0
+  },
+  "BulkAttachResult": {
+    "attached": [
+      ""
+    ],
+    "deleteOutcome": "",
+    "deletePendingReason": "",
+    "errors": [
+      ""
+    ],
+    "nodePending": true,
+    "nodeResults": [
+      {
+        "nodeId": 7,
+        "reason": "timeout",
+        "status": "pending"
+      }
+    ],
+    "skipped": [
+      ""
+    ]
+  },
+  "BulkCreateReport": {
+    "email": "",
+    "reason": ""
+  },
+  "BulkCreateResult": {
+    "created": 0,
+    "deleteOutcome": "",
+    "deletePendingReason": "",
+    "nodePending": true,
+    "nodeResults": [
+      {
+        "nodeId": 7,
+        "reason": "timeout",
+        "status": "pending"
+      }
+    ],
+    "skipped": [
+      {
+        "email": "",
+        "reason": ""
+      }
+    ]
+  },
+  "BulkDeleteReport": {
+    "email": "",
+    "reason": ""
+  },
+  "BulkDeleteResult": {
+    "deleteOutcome": "",
+    "deletePendingReason": "",
+    "deleted": 0,
+    "nodePending": true,
+    "nodeResults": [
+      {
+        "nodeId": 7,
+        "reason": "timeout",
+        "status": "pending"
+      }
+    ],
+    "skipped": [
+      {
+        "email": "",
+        "reason": ""
+      }
+    ],
+    "skippedCount": 0
+  },
+  "BulkDetachResult": {
+    "deleteOutcome": "",
+    "deletePendingReason": "",
+    "detached": [
+      ""
+    ],
+    "errors": [
+      ""
+    ],
+    "nodePending": true,
+    "nodeResults": [
+      {
+        "nodeId": 7,
+        "reason": "timeout",
+        "status": "pending"
+      }
+    ],
+    "skipped": [
+      ""
+    ]
+  },
+  "BulkExternalLinksResult": {
+    "added": 4,
+    "errors": 0,
+    "skipped": 0
+  },
+  "BulkSetEnableReport": {
+    "email": "",
+    "reason": ""
+  },
+  "BulkSetEnableResult": {
+    "changed": 0,
+    "deleteOutcome": "",
+    "deletePendingReason": "",
+    "nodePending": true,
+    "nodeResults": [
+      {
+        "nodeId": 7,
+        "reason": "timeout",
+        "status": "pending"
+      }
+    ],
+    "skipped": [
+      {
+        "email": "",
+        "reason": ""
+      }
+    ]
+  },
   "Client": {
     "adTag": "0123456789abcdef0123456789abcdef",
     "allowedIPs": [
@@ -413,16 +671,20 @@ export const EXAMPLES: Record<string, unknown> = {
     ],
     "allowedIPsByInbound": {},
     "auth": "",
+    "clientHostRuleIds": [
+      1,
+      2
+    ],
     "comment": "",
     "created_at": 0,
     "email": "",
     "enable": false,
     "expiryTime": 0,
     "flow": "",
-    "forwardedPorts": "",
+    "forwardedPorts": null,
     "group": "",
     "id": "",
-    "keepAlive": null,
+    "keepAlive": 0,
     "limitIp": 0,
     "password": "",
     "preSharedKey": "",
@@ -440,13 +702,65 @@ export const EXAMPLES: Record<string, unknown> = {
     "totalGB": 0,
     "trafficReset": "never",
     "trafficResetDay": 1,
-    "updated_at": 0
+    "updated_at": 0,
+    "wgDeviceLimit": 0,
+    "wireguardDevices": [
+      {
+        "allowedIPs": [
+          ""
+        ],
+        "enable": false,
+        "id": "",
+        "name": "",
+        "preSharedKey": "",
+        "privateKey": "",
+        "publicKey": ""
+      }
+    ]
+  },
+  "ClientChangeLog": {
+    "at": 1735689600000,
+    "email": "user1@example.com",
+    "field": "dataLimit",
+    "id": 14825,
+    "newValue": "21474836480",
+    "oldValue": "10737418240",
+    "source": "panel"
+  },
+  "ClientEmailSuggestions": {
+    "emails": [
+      "alice@example.com",
+      "bob@example.com"
+    ]
   },
   "ClientInbound": {
     "clientId": 0,
     "createdAt": 0,
     "flowOverride": "",
     "inboundId": 0
+  },
+  "ClientNodeApplyOutcome": {
+    "nodeId": 7,
+    "reason": "timeout",
+    "status": "pending"
+  },
+  "ClientNodeApplyResponse": {
+    "deleteOutcome": "",
+    "deletePendingReason": "",
+    "nodePending": true,
+    "nodeResults": [
+      {
+        "nodeId": 7,
+        "reason": "timeout",
+        "status": "pending"
+      }
+    ]
+  },
+  "ClientNodeUsage": {
+    "down": 2097152,
+    "nodeId": 7,
+    "nodeName": "de-fra-1",
+    "up": 1048576
   },
   "ClientPageResponse": {
     "filtered": 47,
@@ -502,6 +816,10 @@ export const EXAMPLES: Record<string, unknown> = {
     "adTag": "",
     "allowedIPs": "",
     "auth": "",
+    "clientHostRuleIds": [
+      1,
+      2
+    ],
     "comment": "",
     "createdAt": 0,
     "email": "",
@@ -531,7 +849,21 @@ export const EXAMPLES: Record<string, unknown> = {
     "trafficReset": "",
     "trafficResetDay": 0,
     "updatedAt": 0,
-    "uuid": ""
+    "uuid": "",
+    "wgDeviceLimit": 0,
+    "wireguardDevices": [
+      {
+        "allowedIPs": [
+          ""
+        ],
+        "enable": false,
+        "id": "",
+        "name": "",
+        "preSharedKey": "",
+        "privateKey": "",
+        "publicKey": ""
+      }
+    ]
   },
   "ClientRenewalPreview": {
     "canRenew": true,
@@ -577,6 +909,11 @@ export const EXAMPLES: Record<string, unknown> = {
     "traffic": null,
     "updatedAt": 1735100000000
   },
+  "ClientSubLinkIdentity": {
+    "email": "alice@example.com",
+    "id": 1,
+    "subId": "example-sub-id"
+  },
   "ClientTraffic": {
     "down": 2097152,
     "email": "user1",
@@ -596,6 +933,50 @@ export const EXAMPLES: Record<string, unknown> = {
     "up": 1048576,
     "uuid": "e18c9a96-71bf-48d4-933f-8b9a46d4290c"
   },
+  "ClientTrafficWindow": {
+    "at": 1735689600000,
+    "down": 2097152,
+    "email": "user1@example.com",
+    "id": 14825,
+    "reason": "reset",
+    "up": 1048576
+  },
+  "ClientUsageHistory": {
+    "changes": [
+      {
+        "at": 1735689600000,
+        "email": "user1@example.com",
+        "field": "dataLimit",
+        "id": 14825,
+        "newValue": "21474836480",
+        "oldValue": "10737418240",
+        "source": "panel"
+      }
+    ],
+    "currentDown": 2097152,
+    "currentUp": 1048576,
+    "email": "user1@example.com",
+    "lifetimeDown": 21474836480,
+    "lifetimeUp": 10737418240,
+    "nodes": [
+      {
+        "down": 2097152,
+        "nodeId": 7,
+        "nodeName": "de-fra-1",
+        "up": 1048576
+      }
+    ],
+    "windows": [
+      {
+        "at": 1735689600000,
+        "down": 2097152,
+        "email": "user1@example.com",
+        "id": 14825,
+        "reason": "reset",
+        "up": 1048576
+      }
+    ]
+  },
   "ClientsSummary": {
     "active": 1850,
     "deactive": [
@@ -611,6 +992,51 @@ export const EXAMPLES: Record<string, unknown> = {
     ],
     "onlineCount": 1,
     "total": 2000
+  },
+  "DetachCandidate": {
+    "comment": "",
+    "email": "",
+    "enable": false,
+    "id": 0,
+    "inScope": false
+  },
+  "DetachCandidatePage": {
+    "attached": 0,
+    "items": [
+      {
+        "comment": "",
+        "email": "",
+        "enable": false,
+        "id": 0,
+        "inScope": false
+      }
+    ],
+    "total": 0
+  },
+  "DetachJobStatus": {
+    "error": "",
+    "processed": 0,
+    "result": null,
+    "running": false,
+    "total": 0
+  },
+  "DetachScopeSummary": {
+    "scopeToken": "",
+    "total": 0
+  },
+  "DetachSelectionResult": {
+    "detached": 0,
+    "errors": 0,
+    "nodePending": false,
+    "skipped": 0
+  },
+  "ExternalLinkInput": {
+    "enable": true,
+    "expiryTime": 0,
+    "kind": "link",
+    "namePrefix": "",
+    "remark": "Backup",
+    "value": "vless://uuid@example.com:443"
   },
   "FallbackParentInfo": {
     "masterId": 0,
@@ -664,6 +1090,42 @@ export const EXAMPLES: Record<string, unknown> = {
     "reason": "categoryMissing",
     "token": "geosite:blabla"
   },
+  "GroupClientPage": {
+    "items": [
+      {
+        "comment": "Example client",
+        "email": "alice",
+        "enable": true,
+        "group": "staff",
+        "id": 1,
+        "inScope": true,
+        "subId": "example-sub-id"
+      }
+    ],
+    "maxId": 0,
+    "scopeToken": "",
+    "total": 120
+  },
+  "GroupClientRow": {
+    "comment": "Example client",
+    "email": "alice",
+    "enable": true,
+    "group": "staff",
+    "id": 1,
+    "inScope": true,
+    "subId": "example-sub-id"
+  },
+  "GroupClientSelection": {
+    "clientIds": [
+      0
+    ],
+    "excludedClientIds": [
+      0
+    ],
+    "mode": "allMatching",
+    "scopeToken": "",
+    "search": ""
+  },
   "HappLinkResult": {
     "encryptedLink": "happ://crypt5/example"
   },
@@ -704,11 +1166,16 @@ export const EXAMPLES: Record<string, unknown> = {
       ""
     ],
     "port": 8443,
+    "randomCount": 1,
     "remark": "cdn-front",
     "security": "same",
     "serverDescription": "",
     "shuffleHost": false,
     "sni": "",
+    "sniSharedRandom": false,
+    "snis": [
+      ""
+    ],
     "sockoptParams": null,
     "sortOrder": 0,
     "tags": [
@@ -753,11 +1220,16 @@ export const EXAMPLES: Record<string, unknown> = {
       ""
     ],
     "port": 0,
+    "randomCount": 1,
     "remark": "",
     "security": "same",
     "serverDescription": "",
     "shuffleHost": false,
     "sni": "",
+    "sniSharedRandom": false,
+    "snis": [
+      ""
+    ],
     "sockoptParams": "",
     "sortOrder": 0,
     "tags": [
@@ -807,6 +1279,7 @@ export const EXAMPLES: Record<string, unknown> = {
     "nodeId": null,
     "originNodeGuid": "",
     "port": 443,
+    "preserveClientTraffic": null,
     "protocol": "vless",
     "remark": "VLESS-443",
     "settings": null,
@@ -820,6 +1293,26 @@ export const EXAMPLES: Record<string, unknown> = {
     "trafficReset": "never",
     "trafficResetDay": 1,
     "up": 0
+  },
+  "InboundBadgeClient": {
+    "comment": "",
+    "email": ""
+  },
+  "InboundBadgePage": {
+    "available": false,
+    "hasMore": false,
+    "items": [
+      {
+        "comment": "",
+        "email": ""
+      }
+    ],
+    "observedAt": 0,
+    "page": 0,
+    "pageSize": 0,
+    "revision": "",
+    "stale": false,
+    "total": 0
   },
   "InboundClientIps": {
     "clientEmail": "",
@@ -836,6 +1329,32 @@ export const EXAMPLES: Record<string, unknown> = {
     "path": "",
     "sortOrder": 0,
     "xver": 0
+  },
+  "InboundInfoPage": {
+    "inbound": null,
+    "peerOffset": 50,
+    "totalPeers": 120
+  },
+  "InboundMovePreview": {
+    "clientCount": 80,
+    "inboundId": 42,
+    "port": 443,
+    "snapshotDigest": "",
+    "sourceAddress": "192.0.2.1",
+    "sourceName": "Master",
+    "sourceNodeId": 0,
+    "targetAddress": "192.0.2.2",
+    "targetName": "Edge",
+    "targetNodeId": 2,
+    "wasEnabled": true
+  },
+  "InboundMoveStatus": {
+    "inboundId": 0,
+    "operationId": "",
+    "phase": "",
+    "sourceNodeId": 0,
+    "step": "",
+    "targetNodeId": 0
   },
   "InboundOption": {
     "awgServer": null,
@@ -855,10 +1374,74 @@ export const EXAMPLES: Record<string, unknown> = {
     "ssMethod": "",
     "tag": "in-443-tcp",
     "tlsFlowCapable": true,
+    "tlsServerName": "",
     "tuicServer": null,
+    "wgClientAllowedIPs": "",
     "wgDns": "",
     "wgMtu": 0,
     "wgPublicKey": ""
+  },
+  "InboundSummaryCounts": {
+    "active": 0,
+    "depleted": 0,
+    "disabled": 0,
+    "expiring": 0,
+    "total": 0
+  },
+  "InboundSummaryFallback": {
+    "masterId": 0,
+    "path": ""
+  },
+  "InboundSummaryFallbackDefaults": {
+    "alpn": "",
+    "name": "",
+    "path": ""
+  },
+  "InboundSummaryRow": {
+    "counts": {
+      "active": 0,
+      "depleted": 0,
+      "disabled": 0,
+      "expiring": 0,
+      "total": 0
+    },
+    "down": 0,
+    "enable": false,
+    "excludeFromSub": false,
+    "expiryTime": 0,
+    "fallbackDefaults": null,
+    "fallbackParent": null,
+    "id": 1,
+    "lastTrafficResetTime": 0,
+    "legacyFallbackMasterId": 0,
+    "listen": "",
+    "network": "",
+    "nextRefreshAt": 0,
+    "nodeId": null,
+    "observedAt": 0,
+    "online": null,
+    "onlineAttribution": "",
+    "originNodeGuid": "",
+    "port": 0,
+    "protocol": "",
+    "remark": "VLESS-443",
+    "security": "",
+    "shareAddr": "",
+    "shareAddrStrategy": "",
+    "subSortIndex": 0,
+    "tag": "",
+    "total": 0,
+    "trafficReset": "",
+    "trafficResetDay": 0,
+    "udpSupported": false,
+    "up": 0
+  },
+  "InboundTagChangeCheck": {
+    "loopbackRefs": 1,
+    "reason": "",
+    "routingRefs": 2,
+    "unchanged": false,
+    "valid": true
   },
   "InboundTrafficSummary": {
     "down": 2097152,
@@ -884,10 +1467,89 @@ export const EXAMPLES: Record<string, unknown> = {
     "client": "mlkem768-client",
     "seed": "mlkem768-seed"
   },
+  "MasterRouting": {
+    "hash": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+    "masterGuid": "6f0c2f0e-8a52-4b0e-9d5e-3f1c2a7b9e10",
+    "rules": "[{\"type\":\"field\",\"domain\":[\"geosite:category-ads-all\"],\"outboundTag\":\"blocked\"}]",
+    "updatedAt": 1700000000000
+  },
+  "MasterRoutingAck": {
+    "hash": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+  },
+  "MixedProxyAccount": {
+    "number": 1,
+    "pass": "example@pass",
+    "user": "alice"
+  },
+  "MixedProxyEndpoint": {
+    "address": "proxy.example.com:8080",
+    "links": [
+      {
+        "account": 1,
+        "http": "http://alice:example%40pass@proxy.example.com:8080",
+        "plain": "proxy.example.com:8080:alice:example@pass",
+        "socks5": "socks5://alice:example%40pass@proxy.example.com:8080",
+        "socks5h": "socks5h://alice:example%40pass@proxy.example.com:8080",
+        "telegram": "https://t.me/socks?server=proxy.example.com\u0026port=8080\u0026user=alice\u0026pass=example%40pass"
+      }
+    ]
+  },
+  "MixedProxyLink": {
+    "account": 1,
+    "http": "http://alice:example%40pass@proxy.example.com:8080",
+    "plain": "proxy.example.com:8080:alice:example@pass",
+    "socks5": "socks5://alice:example%40pass@proxy.example.com:8080",
+    "socks5h": "socks5h://alice:example%40pass@proxy.example.com:8080",
+    "telegram": "https://t.me/socks?server=proxy.example.com\u0026port=8080\u0026user=alice\u0026pass=example%40pass"
+  },
+  "MixedProxyLinks": {
+    "accounts": [
+      {
+        "number": 1,
+        "pass": "example@pass",
+        "user": "alice"
+      }
+    ],
+    "endpoints": [
+      {
+        "address": "proxy.example.com:8080",
+        "links": [
+          {
+            "account": 1,
+            "http": "http://alice:example%40pass@proxy.example.com:8080",
+            "plain": "proxy.example.com:8080:alice:example@pass",
+            "socks5": "socks5://alice:example%40pass@proxy.example.com:8080",
+            "socks5h": "socks5h://alice:example%40pass@proxy.example.com:8080",
+            "telegram": "https://t.me/socks?server=proxy.example.com\u0026port=8080\u0026user=alice\u0026pass=example%40pass"
+          }
+        ]
+      }
+    ]
+  },
   "Msg": {
     "msg": "",
     "obj": null,
     "success": false
+  },
+  "NetworkInterfaceOption": {
+    "name": "eth0",
+    "up": true
+  },
+  "NetworkInterfacesResponse": {
+    "automatic": "eth0",
+    "automaticError": "",
+    "interfaces": [
+      {
+        "name": "eth0",
+        "up": true
+      }
+    ]
+  },
+  "NetworkTrafficSelection": {
+    "available": true,
+    "error": "",
+    "mode": "manual",
+    "name": "eth0"
   },
   "NewUUIDResponse": {
     "uuid": "550e8400-e29b-41d4-a716-446655440000"
@@ -920,21 +1582,77 @@ export const EXAMPLES: Record<string, unknown> = {
     "netDown": 2097152,
     "netUp": 1048576,
     "onlineCount": 3,
+    "onlineTotalCount": 7,
     "outboundTag": "",
     "panelVersion": "v3.x.x",
     "parentGuid": "",
     "pinnedCertSha256": "",
     "port": 2053,
     "remark": "",
+    "routingError": "",
+    "routingHash": "",
     "scheme": "https",
+    "sharedRouting": false,
     "status": "online",
+    "telemetry": null,
     "tlsVerifyMode": "verify",
     "transitive": false,
+    "unavailableMetrics": [
+      ""
+    ],
     "updatedAt": 1700000000,
     "uptimeSecs": 86400,
     "xrayError": "",
     "xrayState": "",
     "xrayVersion": "25.10.31"
+  },
+  "NodeClientTraffic": {
+    "counterEpoch": 1,
+    "down": 2097152,
+    "email": "user1",
+    "enable": true,
+    "expiryTime": 1735689600000,
+    "id": 14825,
+    "inboundId": 1,
+    "lastOnline": 1735680000000,
+    "reset": 0,
+    "resetCount": 0,
+    "resetDay": 0,
+    "resetMax": 0,
+    "resetWeekday": 0,
+    "total": 10737418240,
+    "up": 1048576
+  },
+  "NodeFleetCounts": {
+    "activeCount": 90,
+    "clientCount": 100,
+    "depletedCount": 2,
+    "disabledCount": 8,
+    "inboundCount": 8,
+    "onlineComplete": null,
+    "onlineCount": 20
+  },
+  "NodeInboundTraffic": {
+    "counterEpoch": 1,
+    "down": 0,
+    "id": 1,
+    "up": 0
+  },
+  "NodeMasterView": {
+    "counts": {
+      "activeCount": 90,
+      "clientCount": 100,
+      "depletedCount": 2,
+      "disabledCount": 8,
+      "inboundCount": 8,
+      "onlineComplete": null,
+      "onlineCount": 20
+    },
+    "panelVersion": "v3.12.0",
+    "telemetry": null,
+    "xrayError": "",
+    "xrayState": "running",
+    "xrayVersion": "26.1.1"
   },
   "NodeMutationRequest": {
     "address": "",
@@ -942,7 +1660,7 @@ export const EXAMPLES: Record<string, unknown> = {
     "apiToken": null,
     "basePath": "",
     "clearApiToken": false,
-    "enable": false,
+    "enable": true,
     "id": 0,
     "inboundSyncMode": "all",
     "inboundTags": [
@@ -955,6 +1673,174 @@ export const EXAMPLES: Record<string, unknown> = {
     "remark": "",
     "scheme": "http",
     "tlsVerifyMode": "verify"
+  },
+  "NodeOnlineObservation": {
+    "failure": "fetch",
+    "observedAt": 1735689600000,
+    "status": "fresh",
+    "synced": 5,
+    "total": 9
+  },
+  "NodeOverview": {
+    "fleet": {
+      "activeCount": 90,
+      "clientCount": 100,
+      "depletedCount": 2,
+      "disabledCount": 8,
+      "inboundCount": 8,
+      "onlineComplete": null,
+      "onlineCount": 20
+    },
+    "master": {
+      "counts": {
+        "activeCount": 90,
+        "clientCount": 100,
+        "depletedCount": 2,
+        "disabledCount": 8,
+        "inboundCount": 8,
+        "onlineComplete": null,
+        "onlineCount": 20
+      },
+      "panelVersion": "v3.12.0",
+      "telemetry": null,
+      "xrayError": "",
+      "xrayState": "running",
+      "xrayVersion": "26.1.1"
+    },
+    "nodes": [
+      null
+    ]
+  },
+  "NodePendingDeleteItem": {
+    "bindingStage": "unbound",
+    "email": "alice@example.test",
+    "lastAttemptAt": 1700000060000,
+    "nextRetryAfterAt": 1700000360000,
+    "queuedAt": 1700000000000,
+    "reason": "receiver_identity_mismatch"
+  },
+  "NodePendingDeleteReasonCounts": {
+    "boundPeerRequired": 0,
+    "ordinary": 0,
+    "originalIdentityUnavailable": 1,
+    "other": 0,
+    "receiverIdentityMismatch": 2
+  },
+  "NodePendingDeletesPage": {
+    "hasMore": false,
+    "items": [
+      {
+        "bindingStage": "unbound",
+        "email": "alice@example.test",
+        "lastAttemptAt": 1700000060000,
+        "nextRetryAfterAt": 1700000360000,
+        "queuedAt": 1700000000000,
+        "reason": "receiver_identity_mismatch"
+      }
+    ],
+    "nextCursor": "alice@example.test",
+    "nodeId": 2,
+    "summary": null
+  },
+  "NodePendingDeletesRequest": {
+    "afterEmail": "alice@example.test",
+    "includeSummary": true,
+    "limit": 50
+  },
+  "NodePendingDeletesSummary": {
+    "countsByReason": {
+      "boundPeerRequired": 0,
+      "ordinary": 0,
+      "originalIdentityUnavailable": 1,
+      "other": 0,
+      "receiverIdentityMismatch": 2
+    },
+    "nextRetryAfterAt": 1700000300000,
+    "oldestQueuedAt": 1700000000000,
+    "quarantined": 3,
+    "totalPending": 3
+  },
+  "NodeSnapshotAttachment": {
+    "email": "user1",
+    "inboundId": 1
+  },
+  "NodeSnapshotInboundRef": {
+    "id": 1,
+    "token": "0000000000000000000000000000000000000000000000000000000000000001"
+  },
+  "NodeSnapshotStructure": {
+    "attachments": [
+      {
+        "email": "user1",
+        "inboundId": 1
+      }
+    ],
+    "inboundRefs": [
+      {
+        "id": 1,
+        "token": "0000000000000000000000000000000000000000000000000000000000000001"
+      }
+    ],
+    "inbounds": null
+  },
+  "NodeTelemetry": {
+    "cpuPct": 12.5,
+    "load1": 0.25,
+    "load15": 0.12,
+    "load5": 0.18,
+    "logicalCores": 8,
+    "memAvailableBytes": 1073741824,
+    "memTotalBytes": 4294967296,
+    "memUsedBytes": 2147483648,
+    "netDown": 2048,
+    "netUp": 1024,
+    "physicalCores": 4,
+    "resourceScope": "container",
+    "sampleAgeMillis": 125,
+    "sampledAt": 1700000000000,
+    "tcpCount": 75,
+    "udpCount": 12,
+    "uptimeSecs": 3600
+  },
+  "NodeTrafficSnapshotV1": {
+    "activeInboundTree": {},
+    "clients": [
+      {
+        "counterEpoch": 1,
+        "down": 2097152,
+        "email": "user1",
+        "enable": true,
+        "expiryTime": 1735689600000,
+        "id": 14825,
+        "inboundId": 1,
+        "lastOnline": 1735680000000,
+        "reset": 0,
+        "resetCount": 0,
+        "resetDay": 0,
+        "resetMax": 0,
+        "resetWeekday": 0,
+        "total": 10737418240,
+        "up": 1048576
+      }
+    ],
+    "configSequence": 42,
+    "inboundTraffic": [
+      {
+        "counterEpoch": 1,
+        "down": 0,
+        "id": 1,
+        "up": 0
+      }
+    ],
+    "lastOnlineMap": {},
+    "onlineEmails": [
+      ""
+    ],
+    "onlineTree": {},
+    "revision": "0000000000000000000000000000000000000000000000000000000000000001",
+    "structure": null,
+    "structureRevision": "",
+    "version": 1
   },
   "NodeView": {
     "activeCount": 20,
@@ -971,6 +1857,7 @@ export const EXAMPLES: Record<string, unknown> = {
     "enable": true,
     "guid": "node-guid",
     "hasApiToken": true,
+    "heartbeatAgeMillis": 1250,
     "id": 1,
     "inboundCount": 3,
     "inboundSyncMode": "all",
@@ -985,21 +1872,50 @@ export const EXAMPLES: Record<string, unknown> = {
     "netDown": 1048576,
     "netUp": 2097152,
     "onlineCount": 5,
+    "onlineObservation": null,
+    "onlineTotalCount": 9,
     "outboundTag": "direct",
     "panelVersion": "v3.x.x",
     "parentGuid": "",
     "pinnedCertSha256": "",
     "port": 2053,
     "remark": "Primary edge",
+    "routingError": "",
+    "routingHash": "",
     "scheme": "https",
+    "sharedRouting": false,
     "status": "online",
+    "telemetry": null,
     "tlsVerifyMode": "verify",
     "transitive": false,
+    "unavailableMetrics": [
+      ""
+    ],
     "updatedAt": 1700003600,
     "uptimeSecs": 86400,
     "xrayError": "",
     "xrayState": "running",
     "xrayVersion": "25.10.31"
+  },
+  "OpenVPNFinding": {
+    "capability": "",
+    "code": "",
+    "directive": "",
+    "line": 0
+  },
+  "OpenVPNPreflightReport": {
+    "entries": [
+      {
+        "capability": "",
+        "code": "",
+        "directive": "",
+        "line": 0
+      }
+    ],
+    "inspected": false,
+    "terminal": null,
+    "truncated": false,
+    "validated": false
   },
   "OutboundTraffics": {
     "down": 0,
@@ -1007,6 +1923,12 @@ export const EXAMPLES: Record<string, unknown> = {
     "tag": "",
     "total": 0,
     "up": 0
+  },
+  "PanelRestart": {
+    "nextPort": 2053,
+    "nextTls": false,
+    "port": 2053,
+    "tls": false
   },
   "PanelUpdateStatus": {
     "exitCode": 0,
@@ -1033,10 +1955,23 @@ export const EXAMPLES: Record<string, unknown> = {
     "memPct": 45.2,
     "panelVersion": "v3.x.x",
     "status": "online",
+    "unavailableMetrics": [
+      ""
+    ],
     "uptimeSecs": 86400,
     "xrayError": "",
     "xrayState": "",
     "xrayVersion": "25.10.31"
+  },
+  "Readiness": {
+    "blockers": [
+      {
+        "code": "tools",
+        "detail": "awg"
+      }
+    ],
+    "installCommand": "sudo /usr/local/x-ui/x-ui install-awg-kernel",
+    "ready": false
   },
   "RealityScanResult": {
     "alpn": "h2",
@@ -1063,7 +1998,53 @@ export const EXAMPLES: Record<string, unknown> = {
     "tlsVersion": "1.3",
     "x25519": true
   },
+  "RealityWatchEntry": {
+    "auto": true,
+    "spares": [
+      "www.example.com:443"
+    ]
+  },
+  "RealityWatchEvent": {
+    "at": 1793000000,
+    "from": "old.example.com:443",
+    "reason": "TLS handshake failed: EOF",
+    "to": "www.example.com:443"
+  },
+  "RealityWatchStatus": {
+    "auto": true,
+    "checkedAt": 1793000000,
+    "events": [
+      {
+        "at": 1793000000,
+        "from": "old.example.com:443",
+        "reason": "TLS handshake failed: EOF",
+        "to": "www.example.com:443"
+      }
+    ],
+    "fails": 0,
+    "inboundId": 3,
+    "latencyMs": 180,
+    "ok": true,
+    "reason": "",
+    "serverNames": [
+      "old.example.com"
+    ],
+    "spares": [
+      "www.example.com:443"
+    ],
+    "target": "old.example.com:443"
+  },
+  "RemoteInboundOption": {
+    "id": 7,
+    "listen": "127.0.0.1",
+    "originNodeGuid": "node-guid",
+    "port": 443,
+    "protocol": "vless",
+    "remark": "VLESS-443",
+    "tag": "in-443"
+  },
   "ServerSettings": {
+    "clientAllowedIPs": "",
     "contentPaddingAddition": "",
     "disableCookies": false,
     "externalInterface": "",
@@ -1084,6 +2065,7 @@ export const EXAMPLES: Record<string, unknown> = {
     "jmax": 0,
     "jmin": 0,
     "keepaliveTimeout": "",
+    "kernelMode": false,
     "maxHandshakeAttempts": "",
     "mtu": 0,
     "primaryDns": "",
@@ -1106,6 +2088,23 @@ export const EXAMPLES: Record<string, unknown> = {
     "id": 0,
     "key": "",
     "value": ""
+  },
+  "SharedRouting": {
+    "hash": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+    "nodeIds": [
+      1,
+      2
+    ],
+    "rules": [
+      {
+        "comment": "Block ads",
+        "domain": [
+          "geosite:category-ads-all"
+        ],
+        "outboundTag": "blocked",
+        "type": "field"
+      }
+    ]
   },
   "Sponsor": {
     "enable": true,
@@ -1140,6 +2139,37 @@ export const EXAMPLES: Record<string, unknown> = {
       }
     ]
   },
+  "Status": {
+    "amneziawg": null,
+    "appStats": null,
+    "cpu": 0,
+    "cpuCores": 0,
+    "cpuSpeedMhz": 0,
+    "disk": null,
+    "diskIO": null,
+    "diskTraffic": null,
+    "loads": [
+      0
+    ],
+    "logicalPro": 0,
+    "mem": null,
+    "netIO": null,
+    "netTraffic": null,
+    "networkInterface": null,
+    "panelGuid": "",
+    "panelVersion": "",
+    "publicIP": null,
+    "resourceScope": "",
+    "sampleAgeMillis": 125,
+    "swap": null,
+    "tcpCount": 0,
+    "udpCount": 0,
+    "unavailableMetrics": [
+      ""
+    ],
+    "uptime": 0,
+    "xray": null
+  },
   "SubBalancer": {
     "createdAt": 1710000000000,
     "enabled": true,
@@ -1149,10 +2179,63 @@ export const EXAMPLES: Record<string, unknown> = {
       3
     ],
     "memberWeights": {},
+    "observatory": {
+      "destination": "https://www.gstatic.com/generate_204",
+      "interval": "2m",
+      "sampling": 3
+    },
     "remark": "auto-fastest",
     "sortOrder": 1,
     "strategy": "random",
     "updatedAt": 1710000000000
+  },
+  "SubBalancerObservatory": {
+    "destination": "https://www.gstatic.com/generate_204",
+    "interval": "2m",
+    "sampling": 3
+  },
+  "SubBalancerProblem": {
+    "code": "unknown_inbound",
+    "detail": "amneziawg",
+    "inboundIds": [
+      7,
+      9
+    ]
+  },
+  "SubBalancerWithProblems": {
+    "createdAt": 1710000000000,
+    "enabled": true,
+    "id": 1,
+    "inboundIds": [
+      1,
+      3
+    ],
+    "memberWeights": {},
+    "observatory": {
+      "destination": "https://www.gstatic.com/generate_204",
+      "interval": "2m",
+      "sampling": 3
+    },
+    "problems": [
+      {
+        "code": "unknown_inbound",
+        "detail": "amneziawg",
+        "inboundIds": [
+          7,
+          9
+        ]
+      }
+    ],
+    "remark": "auto-fastest",
+    "sortOrder": 1,
+    "strategy": "random",
+    "updatedAt": 1710000000000
+  },
+  "TgBotCapabilities": {
+    "groupPrivacy": false,
+    "inlineEnabled": true,
+    "running": true,
+    "username": "xui_bot"
   },
   "Traffic": {
     "Down": 2097152,
@@ -1185,5 +2268,19 @@ export const EXAMPLES: Record<string, unknown> = {
     "id": 0,
     "password": "",
     "username": ""
+  },
+  "WireguardDevice": {
+    "allowedIPs": [
+      ""
+    ],
+    "enable": false,
+    "id": "",
+    "name": "",
+    "preSharedKey": "",
+    "privateKey": "",
+    "publicKey": ""
+  },
+  "subscriptionPayload": {
+    "content": "c3Vic2NyaXB0aW9u"
   }
 };

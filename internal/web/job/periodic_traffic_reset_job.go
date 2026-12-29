@@ -87,22 +87,35 @@ func (j *PeriodicTrafficResetJob) resetInboundsOnSchedule() {
 	logger.Infof("Running periodic traffic reset job for period: %s (%d matching inbounds)", j.period, len(inbounds))
 
 	var resetCount atomic.Int32
+	var needRestart atomic.Bool
 	forEachResetBounded(len(inbounds), func(i int) {
 		inbound := inbounds[i]
-		resetInboundErr := j.inboundService.ResetInboundTraffic(inbound.Id)
+		nr, resetInboundErr := j.inboundService.ResetInboundTrafficOnSchedule(inbound.Id)
 		if resetInboundErr != nil {
 			logger.Warning("Failed to reset traffic for inbound", inbound.Id, ":", resetInboundErr)
+		} else if nr {
+			needRestart.Store(true)
 		}
 
-		resetClientErr := j.clientService.ResetAllClientTraffics(&j.inboundService, inbound.Id)
-		if resetClientErr != nil {
-			logger.Warning("Failed to reset traffic for all users of inbound", inbound.Id, ":", resetClientErr)
+		var resetClientErr error
+		if !inbound.PreservesClientTraffic() {
+			nr, resetClientErr = j.clientService.ResetAllClientTrafficsOnSchedule(&j.inboundService, inbound.Id)
+			if resetClientErr != nil {
+				logger.Warning("Failed to reset traffic for all users of inbound", inbound.Id, ":", resetClientErr)
+			}
+			if nr {
+				needRestart.Store(true)
+			}
 		}
 
 		if resetInboundErr == nil && resetClientErr == nil {
 			resetCount.Add(1)
 		}
 	})
+
+	if needRestart.Load() {
+		j.xrayService.SetToNeedRestart()
+	}
 
 	if count := resetCount.Load(); count > 0 {
 		logger.Infof("Periodic traffic reset completed: %d inbounds reset", count)
@@ -143,9 +156,9 @@ func (j *PeriodicTrafficResetJob) resetClientsOnTheirOwnCycle() {
 	needRestart := false
 	forEachResetBounded(len(due), func(i int) {
 		c := due[i]
-		// ResetTrafficByEmail rather than a bulk UPDATE: it is the path that also
+		// ResetTrafficOnSchedule rather than a bulk UPDATE: it is the path that also
 		// propagates to the client's node and clears the MTProto sidecar quota.
-		nr, resetErr := j.clientService.ResetTrafficByEmail(&j.inboundService, c.Email)
+		nr, resetErr := j.clientService.ResetTrafficOnSchedule(&j.inboundService, c.Email)
 		if resetErr != nil {
 			logger.Warning("Failed to reset traffic for client", c.Email, ":", resetErr)
 			return

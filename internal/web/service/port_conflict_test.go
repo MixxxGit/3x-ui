@@ -30,7 +30,26 @@ func setupConflictDB(t *testing.T) {
 
 	dbDir := t.TempDir()
 	t.Setenv("XUI_DB_FOLDER", dbDir)
+	restoreSessionDrop := snapshotSessionDropState(t)
+	t.Cleanup(restoreSessionDrop)
 	dbtest.InitDB(t, filepath.Join(dbDir, "x-ui.db"))
+}
+
+// snapshotSessionDropState keeps a test's cutoff requests inside that test.
+func snapshotSessionDropState(t *testing.T) func() {
+	t.Helper()
+	sessionDropMu.Lock()
+	pending, process := pendingXraySessionDrop.Load(), pendingDropProcess.Load()
+	requested, covered := sessionDropRequestedGen.Load(), sessionDropCoveredGen.Load()
+	sessionDropMu.Unlock()
+	return func() {
+		sessionDropMu.Lock()
+		pendingXraySessionDrop.Store(pending)
+		pendingDropProcess.Store(process)
+		sessionDropRequestedGen.Store(requested)
+		sessionDropCoveredGen.Store(covered)
+		sessionDropMu.Unlock()
+	}
 }
 
 func seedInboundConflict(t *testing.T, tag, listen string, port int, protocol model.Protocol, streamSettings, settings string) {
@@ -49,6 +68,9 @@ func seedInboundConflictNode(t *testing.T, tag, listen string, port int, protoco
 		StreamSettings: streamSettings,
 		Settings:       settings,
 		NodeID:         nodeID,
+	}
+	if nodeID != nil {
+		in.OriginNodeGuid = synthNodeGuid(*nodeID)
 	}
 	if err := database.GetDB().Create(in).Error; err != nil {
 		t.Fatalf("seed inbound %s: %v", tag, err)
@@ -816,6 +838,41 @@ func TestCheckPortConflict_AmneziawgnetSocksRelayBlockedLocal(t *testing.T) {
 	}
 }
 
+func TestCheckPortConflict_KernelAmneziaWGDoesNotReserveEmbeddedRelay(t *testing.T) {
+	setupConflictDB(t)
+	seedInboundConflict(t, "awg-kernel", "0.0.0.0", 51820, model.AmneziaWG, ``,
+		`{"server":{"privateKey":"priv","publicKey":"pub","subnetIp":"10.8.1.0","subnetCidr":24,"kernelMode":true},"clients":[]}`)
+
+	var awgInbound model.Inbound
+	if err := database.GetDB().Where("tag = ?", "awg-kernel").First(&awgInbound).Error; err != nil {
+		t.Fatalf("read seeded row: %v", err)
+	}
+	candidate := &model.Inbound{
+		Tag:      "vless-kernel-relay-port",
+		Listen:   "0.0.0.0",
+		Port:     amneziawgnet.SOCKSPortForInbound(awgInbound.Id),
+		Protocol: model.VLESS,
+	}
+	if got, err := (&InboundService{}).checkPortConflict(candidate, 0); err != nil || got != nil {
+		t.Fatalf("kernel-mode AmneziaWG must not reserve an embedded relay port, including with no peers; got=%v err=%v", got, err)
+	}
+}
+
+func TestCheckPortConflict_KernelAmneziaWGAllowsItsUDPPortToMatchRelayRange(t *testing.T) {
+	setupConflictDB(t)
+	seedInboundConflict(t, "awg-kernel", "0.0.0.0", 51820, model.AmneziaWG, ``,
+		`{"server":{"privateKey":"priv","publicKey":"pub","subnetIp":"10.8.1.0","subnetCidr":24,"kernelMode":true},"clients":[]}`)
+
+	var awgInbound model.Inbound
+	if err := database.GetDB().Where("tag = ?", "awg-kernel").First(&awgInbound).Error; err != nil {
+		t.Fatalf("read seeded row: %v", err)
+	}
+	awgInbound.Port = amneziawgnet.SOCKSPortForInbound(awgInbound.Id)
+	if got, err := (&InboundService{}).checkPortConflict(&awgInbound, awgInbound.Id); err != nil || got != nil {
+		t.Fatalf("kernel-mode AmneziaWG UDP port may use a port in the embedded TCP relay range; got=%v err=%v", got, err)
+	}
+}
+
 // Nodes run their own Xray, so a node inbound landing on the central panel's
 // AmneziaWG relay port must be allowed -- the relay inbound only ever binds
 // 127.0.0.1 on the local panel's own Xray.
@@ -965,6 +1022,7 @@ func TestCheckPortConflict_V6OnlyWildcardLeavesIPv4AddressFree(t *testing.T) {
 	}{
 		{"dual-stack", `{"network":"tcp"}`, true},
 		{"v6only", `{"network":"tcp","sockopt":{"v6only":true}}`, false},
+		{"V6Only as the inbound form saves it", `{"network":"tcp","sockopt":{"V6Only":true}}`, false},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			setupConflictDB(t)
