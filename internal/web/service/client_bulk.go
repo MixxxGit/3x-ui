@@ -1494,6 +1494,7 @@ func (s *ClientService) bulkCreate(inboundSvc *InboundService, payloads []Client
 	if len(payloads) == 0 {
 		return result, nil, false, nil
 	}
+	uniqueSubID := enforceUniqueSubID()
 
 	skip := func(email, reason string) {
 		if strings.TrimSpace(email) == "" {
@@ -1577,7 +1578,7 @@ func (s *ClientService) bulkCreate(inboundSvc *InboundService, payloads []Client
 			skip(email, "email already in use: "+email)
 			continue
 		}
-		if enforceUniqueSubID() {
+		if uniqueSubID {
 			if owner, ok := seenSubID[client.SubID]; ok && owner != le {
 				skip(email, "subId already in use: "+client.SubID)
 				continue
@@ -1707,7 +1708,7 @@ func (s *ClientService) bulkCreate(inboundSvc *InboundService, payloads []Client
 				} else {
 					txClients[idx].CreatedAt = resolveCreateClientCreatedAt(0, prep[idx].rawCreatedAt, batchNow, false)
 				}
-				if enforceUniqueSubID() {
+				if uniqueSubID {
 					if owners, ok := existingSubOwners[txClients[idx].SubID]; ok {
 						if _, sameOwner := owners[le]; !sameOwner || len(owners) > 1 {
 							txFailed[idx] = true
@@ -2381,7 +2382,7 @@ func (s *ClientService) bulkCreate(inboundSvc *InboundService, payloads []Client
 		} else {
 			prep[idx].client.CreatedAt = resolveCreateClientCreatedAt(0, prep[idx].rawCreatedAt, batchNow, false)
 		}
-		if enforceUniqueSubID() {
+		if uniqueSubID {
 			if owner, ok := existingSubOwner[prep[idx].client.SubID]; ok && owner != le {
 				failed[idx] = true
 				reason[idx] = "subId already in use: " + prep[idx].client.SubID

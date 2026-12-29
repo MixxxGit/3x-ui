@@ -551,6 +551,7 @@ func (s *ClientService) createBatchedNonTunnel(inboundSvc *InboundService, clien
 	if batch != nil {
 		expectedNode = batch.nodeID
 	}
+	uniqueSubID := enforceUniqueSubID()
 	turns := make(map[int]*nodeConfigTurn)
 	defer func() {
 		for _, turn := range turns {
@@ -584,7 +585,7 @@ func (s *ClientService) createBatchedNonTunnel(inboundSvc *InboundService, clien
 		}
 		client.CreatedAt = resolveCreateClientCreatedAt(existing.CreatedAt, requestedCreatedAt, now, emailTaken && !s.FromNodeSync)
 
-		if client.SubID != "" && enforceUniqueSubID() {
+		if client.SubID != "" && uniqueSubID {
 			var subTaken int64
 			if err := tx.Model(&model.ClientRecord{}).
 				Where("sub_id = ? AND LOWER(email) <> LOWER(?)", client.SubID, client.Email).

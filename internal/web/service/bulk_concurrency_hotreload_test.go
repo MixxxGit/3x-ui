@@ -352,6 +352,9 @@ func TestBulkCreateConcurrentEmailAndSubIDRace(t *testing.T) {
 	}
 
 	// Case 2: Concurrent subId collision across disjoint inbounds must produce exactly one winner.
+	if err := (&SettingService{}).SetCheckUniqueSubId(true); err != nil {
+		t.Fatalf("enable unique subId check: %v", err)
+	}
 	var subWinners atomic.Int32
 	start2 := make(chan struct{})
 	for i, ibID := range []int{ib1.Id, ib2.Id} {
