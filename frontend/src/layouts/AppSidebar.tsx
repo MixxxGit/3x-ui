@@ -200,6 +200,7 @@ export default function AppSidebar({ confirmLeave }: AppSidebarProps = {}) {
     [pinned],
   );
   const rootRef = useRef<HTMLDivElement>(null);
+  const pointerInteractedRef = useRef(false);
 
   const updateHovered = useCallback((value: boolean) => {
     hoveredAcrossRemounts = value;
@@ -214,6 +215,7 @@ export default function AppSidebar({ confirmLeave }: AppSidebarProps = {}) {
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
+      if (pointerInteractedRef.current) return;
       const el = rootRef.current;
       if (el) updateHovered(el.matches(':hover'));
     }, 150);
@@ -400,8 +402,14 @@ export default function AppSidebar({ confirmLeave }: AppSidebarProps = {}) {
       ref={rootRef}
       className={`ant-sidebar${pinned ? ' sidebar-pinned' : ''}`}
       style={railStyle}
-      onMouseEnter={() => updateHovered(true)}
-      onMouseLeave={() => updateHovered(false)}
+      onMouseEnter={() => {
+        pointerInteractedRef.current = true;
+        updateHovered(true);
+      }}
+      onMouseLeave={() => {
+        pointerInteractedRef.current = true;
+        updateHovered(false);
+      }}
     >
       <Layout.Sider
         theme={currentTheme}
